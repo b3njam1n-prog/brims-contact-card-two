@@ -18,7 +18,7 @@ A compact, mobile-first contact card for **BRIMS Heritage Resource Centre** (Jan
   - **Password**: change the portal password.
 - `data/site.json`, `data/events.json` — bundled seed content; also the local storage backend (see “Where your content lives”).
 - `public/uploads/` — uploaded posters when running outside Netlify.
-- `lib/storage.js` — the storage layer: Netlify Blobs on Netlify, local files everywhere else.
+- `lib/storage.js` — the storage layer: Netlify Blobs when a Blobs context is reachable, local files everywhere else.
 
 ## Run locally / in the sandbox
 
@@ -33,10 +33,20 @@ Default portal password: **brims2026** (override with `BRIMS_ADMIN_PASSWORD` env
 
 `lib/storage.js` picks the backend automatically — no configuration needed:
 
-- **On Netlify** (env `NETLIFY=true`): all content (site details, events, password, uploaded posters) is stored in **Netlify Blobs** (store name `brims-content`). Blobs are free, persistent and survive redeploys — your admin edits and posters stay safe. Uploaded posters are served by `/api/media/<name>`.
+- **On Netlify**: all content (site details, events, password, uploaded posters) is stored in **Netlify Blobs** (store name `brims-content`). The app detects Blobs automatically at runtime — no env-var guessing — and edits/posters survive redeploys. Uploaded posters are served by `/api/media/<name>`.
 - **Anywhere else** (local dev, VPS, Docker, any Node host with a persistent disk): content is written to `data/*.json` and posters to `public/uploads/`, served through the same `/api/media/<name>` route.
 
 The bundled `data/*.json` files act as the seed/demo content on both backends: on a fresh deploy the card shows the samples until you save your own content in the portal.
+
+### Troubleshooting: “the local data folder is not writable” on Netlify
+
+That error means the app ended up in file mode on Netlify's read-only serverless disk, i.e. Blobs was not reachable. Fix it like this:
+
+1. Open the site's function logs (your project → **Functions** / the deploy's function log) and find the line starting with `storage:` — it states the exact reason.
+2. Add two environment variables (Site configuration → Environment variables) and redeploy:
+   - `BRIMS_BLOBS_SITE_ID` — your project ID (Project configuration → General → Project information → Project ID / API ID).
+   - `BRIMS_BLOBS_TOKEN` — a Netlify personal access token (avatar → **User settings → Applications → New access token**).
+3. Redeploy (Deploys → Trigger deploy) and try a save again. The success line in the logs reads `storage: using Netlify Blobs (manual BRIMS_BLOBS_SITE_ID + BRIMS_BLOBS_TOKEN).`
 
 ## Deploying on Netlify (step by step)
 
