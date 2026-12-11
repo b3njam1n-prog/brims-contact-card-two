@@ -1,0 +1,5 @@
+node_modules/
+.next/
+data/auth.json
+public/uploads/
+*.log

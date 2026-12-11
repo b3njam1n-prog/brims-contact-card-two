@@ -1,0 +1,151 @@
+[
+  {
+    "id": "vintage-old-school-end-of-year-showcase-8f2c1a",
+    "title": "The Vintage Old School — End-of-Year Showcase",
+    "category": "Upcoming appearance",
+    "description": "A festive day among the vintage wheels. Come marvel at captivating displays tracing the evolution of technology — automobiles, communication equipment, household technologies and more. Guided mini-tours, oral storytelling across generations, hands-on activities for children, and a sale table of heritage prints. Bring family and friends; entry is free and the stories are plentiful.",
+    "start": "2026-12-20T07:00:00.000Z",
+    "end": "2026-12-20T13:00:00.000Z",
+    "venue": "BRIMS Heritage Resource Centre grounds",
+    "address": "Janda, Namugongo, Wakiso District",
+    "location": {
+      "lat": 0.0706,
+      "lng": 32.6444,
+      "label": "Janda, Namugongo, Wakiso District"
+    },
+    "poster": "/assets/sample-poster.jpg",
+    "url": "",
+    "links": [
+      {
+        "id": "website",
+        "label": "BRIMS website",
+        "url": "https://brimsheritage.org/"
+      },
+      {
+        "id": "ucoma",
+        "label": "UCOMA profile",
+        "url": "https://ucoma.or.ug/2025/02/17/brims-heritage-resource-centre/"
+      }
+    ],
+    "published": true,
+    "timezone": "Africa/Kampala",
+    "createdAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "id": "heritage-open-day-museum-week-2027-4b9d22",
+    "title": "Heritage Open Day — International Museum Week 2027",
+    "category": "Save the date",
+    "description": "Behind-the-scenes tours of the conservation workshop, artifact handling sessions for schools, and the premiere of our short film on rescued technologies. Draft while dates are confirmed with partners.",
+    "start": "2027-05-18T06:00:00.000Z",
+    "end": "2027-05-18T14:00:00.000Z",
+    "venue": "BRIMS Heritage Resource Centre",
+    "address": "Janda, Namugongo, Wakiso District",
+    "location": {
+      "lat": null,
+      "lng": null,
+      "label": ""
+    },
+    "poster": "",
+    "url": "",
+    "links": [],
+    "published": false,
+    "timezone": "Africa/Kampala",
+    "createdAt": "2026-12-12T08:05:00.000Z"
+  },
+  {
+    "id": "children-heritage-camp-january-intake-mexvei",
+    "title": "Children Heritage Camp — January Intake",
+    "category": "Upcoming appearance",
+    "description": "Two days of hands-on heritage activities for children: artifact handling, storytelling circles, and the vintage wheels treasure hunt.",
+    "start": "2027-01-09T06:00:00.000Z",
+    "end": "2027-01-09T11:00:00.000Z",
+    "venue": "BRIMS Heritage Resource Centre",
+    "address": "Janda, Namugongo, Wakiso District",
+    "location": {
+      "lat": 0.0706,
+      "lng": 32.6444,
+      "label": "Janda, Namugongo, Wakiso District"
+    },
+    "poster": "/assets/sample-poster.jpg",
+    "url": "",
+    "links": [],
+    "published": true,
+    "timezone": "Africa/Kampala",
+    "createdAt": "2026-12-11T17:03:33.948Z"
+  },
+  {
+    "id": "vintage-wheels-classic-june-gathering",
+    "title": "Vintage Wheels Classic — June Gathering",
+    "category": "Past appearance",
+    "description": "A full day of classic automobiles, communication equipment and household technologies — with storytelling circles between generations.",
+    "start": "2026-06-14T09:00:00.000Z",
+    "end": "2026-06-14T15:00:00.000Z",
+    "venue": "BRIMS Heritage Resource Centre grounds",
+    "address": "Janda, Namugongo, Wakiso District",
+    "location": {
+      "lat": 0.0706,
+      "lng": 32.6444,
+      "label": "Janda, Namugongo, Wakiso District"
+    },
+    "poster": "/assets/heritage-collage.jpg",
+    "url": "",
+    "links": [
+      {
+        "id": "album",
+        "label": "Photo album",
+        "url": "https://www.instagram.com/brims_heritage/"
+      }
+    ],
+    "published": true,
+    "timezone": "Africa/Kampala",
+    "createdAt": "2026-06-01T08:00:00.000Z"
+  },
+  {
+    "id": "oral-history-circle-march-2026",
+    "title": "Oral History Circle — March Edition",
+    "category": "Past appearance",
+    "description": "Elders and young people around one table, recording the stories behind everyday objects.",
+    "start": "2026-03-07T13:00:00.000Z",
+    "end": "2026-03-07T16:00:00.000Z",
+    "venue": "BRIMS reading room",
+    "address": "Janda, Namugongo, Wakiso District",
+    "location": {
+      "lat": null,
+      "lng": null,
+      "label": ""
+    },
+    "poster": "",
+    "url": "",
+    "links": [],
+    "published": true,
+    "timezone": "Africa/Kampala",
+    "createdAt": "2026-02-20T08:00:00.000Z"
+  },
+  {
+    "id": "independence-week-exhibition-october-2025",
+    "title": "Independence Week Exhibition 2025",
+    "category": "Past appearance",
+    "description": "A pop-up exhibition of rescued technologies at the district community library, hosted for independence week.",
+    "start": "2025-10-09T08:00:00.000Z",
+    "end": "2025-10-11T17:00:00.000Z",
+    "venue": "Wakiso District Community Library",
+    "address": "Wakiso, Uganda",
+    "location": {
+      "lat": 0.4039,
+      "lng": 32.4794,
+      "label": "Wakiso District Community Library"
+    },
+    "poster": "/assets/heritage-collage.jpg",
+    "url": "",
+    "links": [
+      {
+        "id": "magazine",
+        "label": "Feature in Daily Monitor",
+        "url": "https://www.monitor.co.ug/"
+      }
+    ],
+    "published": true,
+    "timezone": "Africa/Kampala",
+    "createdAt": "2025-09-28T08:00:00.000Z"
+  }
+]

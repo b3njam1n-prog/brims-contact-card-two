@@ -1,0 +1,11 @@
+# Netlify deployment for the BRIMS contact card (Next.js).
+# Netlify auto-installs @netlify/plugin-nextjs for Next.js sites; declaring it
+# here makes the build explicit. Content persistence uses Netlify Blobs
+# automatically — no other configuration is needed.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

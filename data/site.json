@@ -1,0 +1,59 @@
+{
+  "name": "BRIMS Heritage Resource Centre",
+  "shortName": "BRIMS",
+  "eyebrow": "A living archive of everyday history",
+  "headline": "The past has\n*a place here.*",
+  "description": "Discover the objects, tools and technologies that tell the story of how we lived, worked and connected across generations. For visits, exhibitions, education and vintage props — reach us in one tap.",
+  "motto": "Objects have stories. Stories keep heritage alive.",
+  "directoryTag": "Heritage directory / Uganda",
+  "phoneDisplay": "+256 772 446 323",
+  "phoneE164": "+256772446323",
+  "whatsappE164": "+256772446323",
+  "whatsappLabel": "WhatsApp",
+  "email": "brimsheritage@gmail.com",
+  "address": "Janda, Namugongo, Wakiso District, Uganda",
+  "website": "https://brimsheritage.org/",
+  "websiteLabel": "brimsheritage.org",
+  "social": {
+    "x": "https://x.com/BRIMSHERITAGE",
+    "xLabel": "@BRIMSHERITAGE",
+    "instagram": "https://www.instagram.com/brims_heritage/",
+    "instagramLabel": "@brims_heritage",
+    "facebook": "https://www.facebook.com/BRIMScollectibles/",
+    "facebookLabel": "BRIMS Collectibles",
+    "ucoma": "https://ucoma.or.ug/2025/02/17/brims-heritage-resource-centre/",
+    "ucomaLabel": "UCOMA"
+  },
+  "location": {
+    "lat": 0.0706,
+    "lng": 32.6444,
+    "label": "Janda, Namugongo, Wakiso District, Uganda"
+  },
+  "links": [
+    {
+      "id": "x",
+      "label": "X",
+      "url": "https://x.com/BRIMSHERITAGE"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/brims_heritage/"
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/BRIMScollectibles/"
+    },
+    {
+      "id": "website",
+      "label": "Website",
+      "url": "https://brimsheritage.org/"
+    },
+    {
+      "id": "ucoma",
+      "label": "UCOMA",
+      "url": "https://ucoma.or.ug/2025/02/17/brims-heritage-resource-centre/"
+    }
+  ]
+}
