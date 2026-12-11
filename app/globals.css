@@ -38,6 +38,17 @@ body:before {
 /* Subtle vintage ornament watermark — a quiet diamond trellis over the whole site.
    It is a fixed overlay ABOVE the static content (cards, panels, admin), so the
    pattern reads everywhere; interactive overlays (floater, bars, modals) stay clean. */
+body:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.085;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke='%237d5a37' stroke-width='1'%3E%3Cpath d='M52 14l11 13-11 13-11-13z'/%3E%3Cpath d='M52 64l11 13-11 13-11-13z'/%3E%3Cpath d='M0 39l11 13L0 65'/%3E%3Cpath d='M104 39L93 52l11 13'/%3E%3Ccircle cx='52' cy='27' r='1.7'/%3E%3Ccircle cx='52' cy='77' r='1.7'/%3E%3Ccircle cx='0' cy='52' r='1.7'/%3E%3Ccircle cx='104' cy='52' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 104px 104px;
+  mix-blend-mode: multiply;
+}
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.04em; }
 a { color: inherit; }
@@ -695,6 +706,7 @@ body.has-bottom-bar .footer { padding-bottom: calc(92px + var(--safe-bottom)); }
   overflow: auto;
   background: var(--paper-light);
   /* Modal escapes the fixed watermark, so the vintage trellis is baked in here */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke='%237d5a37' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M52 14l11 13-11 13-11-13z'/%3E%3Cpath d='M52 64l11 13-11 13-11-13z'/%3E%3Cpath d='M0 39l11 13L0 65'/%3E%3Cpath d='M104 39L93 52l11 13'/%3E%3Ccircle cx='52' cy='27' r='1.7'/%3E%3Ccircle cx='52' cy='77' r='1.7'/%3E%3Ccircle cx='0' cy='52' r='1.7'/%3E%3Ccircle cx='104' cy='52' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
   border: 1px solid #dfceb6;
   border-top: 3px solid var(--brass);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);

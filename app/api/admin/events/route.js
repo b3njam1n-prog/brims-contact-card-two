@@ -3,16 +3,21 @@ import { kampalaToUTC, sanitizeLinks } from "@/lib/events";
 import { requireAdmin, ok, fail } from "@/lib/api-helpers";
 
 export async function GET(request) {
-  const denied = await requireAdmin(request);
-  if (denied) return denied;
-  return ok({ events: await getEvents() });
+  try {
+    const denied = await requireAdmin(request);
+    if (denied) return denied;
+    return ok({ events: await getEvents() });
+  } catch (error) {
+    return fail(`Server error: ${error?.message || "unexpected failure"}`, 500);
+  }
 }
 
 export async function POST(request) {
-  const denied = await requireAdmin(request);
-  if (denied) return denied;
+  try {
+    const denied = await requireAdmin(request);
+    if (denied) return denied;
 
-  const body = await request.json().catch(() => ({}));
+    const body = await request.json().catch(() => ({}));
   const validation = validateEvent(body);
   if (validation.error) return fail(validation.error);
 
@@ -38,6 +43,9 @@ export async function POST(request) {
   events.push(event);
   await saveEvents(events);
   return ok({ event, message: "Event created." }, { status: 201 });
+  } catch (error) {
+    return fail(`Could not save the event: ${error?.message || "unexpected failure"}`, 500);
+  }
 }
 
 export function validateEvent(body) {

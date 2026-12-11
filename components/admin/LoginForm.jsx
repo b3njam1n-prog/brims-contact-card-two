@@ -19,16 +19,21 @@ export default function LoginForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password })
       });
-      const data = await res.json();
+      let data = null;
+      try {
+        data = await res.json();
+      } catch {
+        data = null;
+      }
       if (!res.ok) {
-        setError(data.error || "Login failed.");
+        setError(data?.error || `Server error (${res.status}). Try again in a minute — if it keeps failing, check the site's deploy logs.`);
         setBusy(false);
         return;
       }
       router.replace("/admin");
       router.refresh();
     } catch {
-      setError("Network error — try again.");
+      setError("Can't reach the server. On Netlify: make sure the deploy is Published and this is the right address. Locally: make sure `npm run dev` is running.");
       setBusy(false);
     }
   }

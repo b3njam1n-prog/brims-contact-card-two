@@ -1,6 +1,6 @@
 import { getSite, saveSite } from "@/lib/store";
 import { sanitizeLinks } from "@/lib/events";
-import { requireAdmin, ok } from "@/lib/api-helpers";
+import { requireAdmin, ok, fail } from "@/lib/api-helpers";
 
 const ALLOWED = new Set([
   "name", "shortName", "eyebrow", "headline", "description", "motto",
@@ -21,16 +21,21 @@ function sanitizeLocation(location) {
 }
 
 export async function GET(request) {
-  const denied = await requireAdmin(request);
-  if (denied) return denied;
-  return ok({ site: await getSite() });
+  try {
+    const denied = await requireAdmin(request);
+    if (denied) return denied;
+    return ok({ site: await getSite() });
+  } catch (error) {
+    return fail(`Server error: ${error?.message || "unexpected failure"}`, 500);
+  }
 }
 
 export async function PUT(request) {
-  const denied = await requireAdmin(request);
-  if (denied) return denied;
+  try {
+    const denied = await requireAdmin(request);
+    if (denied) return denied;
 
-  const body = await request.json().catch(() => ({}));
+    const body = await request.json().catch(() => ({}));
   const patch = {};
   for (const key of ALLOWED) {
     if (typeof body?.[key] === "string") patch[key] = body[key].trim();
@@ -48,4 +53,7 @@ export async function PUT(request) {
 
   const site = await saveSite(patch);
   return ok({ site, message: "Site details saved. The contact card is updated." });
+  } catch (error) {
+    return fail(`Could not save the site details: ${error?.message || "unexpected failure"}`, 500);
+  }
 }

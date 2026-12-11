@@ -3,8 +3,9 @@ import { kampalaToUTC, sanitizeLinks } from "@/lib/events";
 import { requireAdmin, ok, fail } from "@/lib/api-helpers";
 
 export async function PUT(request, { params }) {
-  const denied = await requireAdmin(request);
-  if (denied) return denied;
+  try {
+    const denied = await requireAdmin(request);
+    if (denied) return denied;
 
   const { id } = await params;
   const body = await request.json().catch(() => ({}));
@@ -37,18 +38,25 @@ export async function PUT(request, { params }) {
   events[index] = updated;
   await saveEvents(events);
   return ok({ event: updated, message: "Event saved." });
+  } catch (error) {
+    return fail(`Could not save the event: ${error?.message || "unexpected failure"}`, 500);
+  }
 }
 
 export async function DELETE(request, { params }) {
-  const denied = await requireAdmin(request);
-  if (denied) return denied;
+  try {
+    const denied = await requireAdmin(request);
+    if (denied) return denied;
 
-  const { id } = await params;
-  const events = await getEvents();
-  const next = events.filter((e) => e.id !== id);
-  if (next.length === events.length) return fail("Event not found.", 404);
-  await saveEvents(next);
-  return ok({ message: "Event deleted." });
+    const { id } = await params;
+    const events = await getEvents();
+    const next = events.filter((e) => e.id !== id);
+    if (next.length === events.length) return fail("Event not found.", 404);
+    await saveEvents(next);
+    return ok({ message: "Event deleted." });
+  } catch (error) {
+    return fail(`Could not delete the event: ${error?.message || "unexpected failure"}`, 500);
+  }
 }
 
 function sanitizeEventLocation(location) {
