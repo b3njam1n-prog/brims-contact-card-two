@@ -9,7 +9,9 @@ export async function PUT(request, { params }) {
 
   const { id } = await params;
   const body = await request.json().catch(() => ({}));
-  const events = await getEvents();
+  // Strict read: refuse the save when the backend is failing, so placeholder
+  // data can never overwrite the real events.
+  const events = await getEvents({ strict: true });
   const index = events.findIndex((e) => e.id === id);
   if (index === -1) return fail("Event not found.", 404);
 
@@ -49,7 +51,7 @@ export async function DELETE(request, { params }) {
     if (denied) return denied;
 
     const { id } = await params;
-    const events = await getEvents();
+    const events = await getEvents({ strict: true });
     const next = events.filter((e) => e.id !== id);
     if (next.length === events.length) return fail("Event not found.", 404);
     await saveEvents(next);

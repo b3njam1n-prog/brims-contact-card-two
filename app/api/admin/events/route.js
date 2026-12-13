@@ -6,7 +6,7 @@ export async function GET(request) {
   try {
     const denied = await requireAdmin(request);
     if (denied) return denied;
-    return ok({ events: await getEvents() });
+    return ok({ events: await getEvents({ strict: true }) });
   } catch (error) {
     return fail(`Server error: ${error?.message || "unexpected failure"}`, 500);
   }
@@ -39,7 +39,9 @@ export async function POST(request) {
     createdAt: new Date().toISOString()
   };
 
-  const events = await getEvents();
+  // Strict read: never build a save on placeholder data — a broken read must
+  // not be written back over the real events.
+  const events = await getEvents({ strict: true });
   events.push(event);
   await saveEvents(events);
   return ok({ event, message: "Event created." }, { status: 201 });

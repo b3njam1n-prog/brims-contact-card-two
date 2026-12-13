@@ -24,7 +24,7 @@ export async function GET(request) {
   try {
     const denied = await requireAdmin(request);
     if (denied) return denied;
-    return ok({ site: await getSite() });
+    return ok({ site: await getSite({ strict: true }) });
   } catch (error) {
     return fail(`Server error: ${error?.message || "unexpected failure"}`, 500);
   }
