@@ -8,9 +8,9 @@ A compact, mobile-first contact card for **BRIMS Heritage Resource Centre** (Jan
   - **Sticky event floater on top**: the closest or currently-running published event is the first thing every visitor sees, with a live countdown ("In 9 days") or a pulsing **Live now** badge. It polls every 60 s, so events go live/hide themselves automatically.
   - Contact quick tiles: Call, WhatsApp, Email, Visit (exact Google Maps directions from the saved pin) + one-tap **Save to contacts** (.vcf).
   - Event card with **poster** (tap to view full-size), Google Calendar + .ics invitation, "View location" map link and organiser links, "More dates" for further events.
-  - **Past events slider**: the moment an event's end date passes it moves itself into the "Past events" slider — two poster cards at a time, swipe or arrows, tap for details (poster, date, location, organiser links). No extra admin step.
+  - **Past events slider**: the moment an event's end date passes it moves itself into the "Past events" slider — two poster cards at a time, swipe or arrows; once the archive holds more than two events the slider advances itself every 8 seconds (pauses while you hover or touch it, resumes when you leave). Tapping a card opens the full details — poster, date, **the description the admin typed**, location, organiser links. No extra admin step.
   - Social chips for **any** link the owner adds (X, Instagram, Facebook, website, magazine features, partner pages…) — equal-width boxes, each with its platform mark.
-  - Vintage icon set and a subtle ornament watermark over the paper background.
+  - Vintage icon set over the clean paper background.
   - Page height is kept tight — it's a card, not a website.
 - `/admin` — the owner portal (password protected, 12 h session)
   - **Events**: create / edit / publish / unpublish / delete; poster upload (auto-resized in the browser); **map location picker** (search a place or tap the map to drop an exact pin, OpenStreetMap, no API keys); **dynamic event links** ("Photo album", "Organiser's page" — label + URL rows); times handled in Kampala time (EAT, UTC+3); past events archive themselves automatically.
